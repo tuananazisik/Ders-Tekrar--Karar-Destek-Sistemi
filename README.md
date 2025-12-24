@@ -1,22 +1,35 @@
-# 🎓 Ders Tekrarı Karar Destek Sistemi
+# 🎓 Ders Tekrarı Karar Destek Sistemi & Öğrenci Otomasyonu
 
-Öğrenci başarı takibini dijitalleştiren bu C tabanlı uygulama; veri dosyalarından okunan not bilgilerini sınıf ortalamasıyla karşılaştırarak geçme/kalma durumlarını belirleyen ve sonuçları çıktı dosyası olarak sunan bir otomasyon sistemidir.
+Bu proje, **Gazi Üniversitesi Teknoloji Fakültesi Bilgisayar Mühendisliği** bölümü BMT-103 Programlamaya Giriş dersi dönem sonu projesi olarak hazırlanmıştır. Uygulama; veri dosyalarından okunan öğrenci notlarını sınıf ortalamasıyla karşılaştırarak akademik başarı durumunu analiz eden bir Karar Destek Sistemi (DSS) otomasyonudur.
+
+## 📌 Proje Versiyonları Hakkında Bilgi
+Depomuzda projenin gelişim sürecini ve teknik derinliğini gösteren iki ayrı versiyon bulunmaktadır:
+
+1.  **`main.c` :** Problem için gereken temel mantığı kuran, dosyadan okuma yapıp ortalama hesaplayan ilk versiyondur.
+2.  **`advanced_automation.c` :** Sistemin geliştirilmiş halidir. Bu versiyonda **Pointer (İşaretçi)** yapısı kullanılarak bellek yönetimi yapılmış; "Öğrenci Ekleme" ve "Öğrenci Silme" gibi tam otomasyon özellikleri dahil edilmiştir.
 
 ## 📁 Proje Dosya Yapısı
 | Dosya Adı | Açıklama |
 | :--- | :--- |
-| **ana.c** | Programın tüm mantığını ve hesaplama algoritmalarını içeren kaynak kodu. |
-| **ogrenci.txt** | Giriş verilerini (Ad, Soyad, 3 Not) içeren veri dosyası. |
-| **tekrar.txt** | Başarısız öğrencilerin listelendiği rapor dosyası. |
-| **README.md** | Projenin tanıtımı ve kullanım kılavuzu. |
-
-## 🚀 Nasıl Çalıştırılır?
-1. `ogrenci.txt` dosyasının projenizle aynı klasörde olduğundan emin olun.
-2. Bir C derleyicisi (GCC gibi) kullanarak kodu derleyin.
-3. Programı çalıştırdığınızda, sınıf ortalamasının altında kalan öğrenciler hem ekranda listelenecek hem de `tekrar.txt` dosyasına kaydedilecektir.
+| **advanced_automation.c** | Pointer ve fonksiyonel yapı içeren gelişmiş kaynak kodu. |
+| **main.c** | Projenin temel karar destek algoritmasını içeren kaynak kod. |
+| **ogrenci.txt** | Öğrenci verilerini (Ad, Soyad, 3 Not) içeren veritabanı dosyası. |
+| **tekrar.txt** | Sınıf ortalaması altında kalan öğrencilerin kaydedildiği rapor dosyası. |
+| **README.md** | Proje tanıtımı ve teknik detaylar. |
 
 ## 🛠️ Teknik Özellikler
-* **Dil:** C
-* **Özellikler:** Dosya okuma/yazma (File I/O), `struct` kullanımı, ortalama hesaplama algoritması.
+Puanlama kriterlerine uygun olarak şu teknik yapılar kullanılmıştır:
+* **Struct (Yapı):** Öğrenci bilgileri struct yapıları içerisinde dinamik olarak tutulmaktadır.
+* **Pointers (İşaretçiler):** Fonksiyonlar arası veri aktarımı ve adres yönetimi için aktif işaretçi kullanımı mevcuttur.
+* **Dosya İşlemleri:** Veriler ogrenci.txt dosyasından okunur ve sonuçlar tekrar.txt dosyasına yazılır.
+* **Hata Kontrolü:** Geçersiz not girişleri ve dosya açma hataları kontrol edilmektedir.
 
-Not: Bu proje Maksat Abdul Rahman ve Batıncan Yurtoglu tarafından ortak bir çalışma olarak geliştirilmiştir. Projenin kaynak kodları grup üyelerinin profillerinde bireysel olarak sunulmaktadır.
+## 🚀 Nasıl Çalıştırılır?
+1. `ogrenci.txt` dosyasının kodlarla aynı dizinde olduğundan emin olun.
+2. Bir C derleyicisi kullanarak `advanced_automation.c` dosyasını derleyin.
+3. Programı çalıştırdığınızda karşınıza çıkan menüden öğrenci ekleyebilir, silebilir veya sınıf analizini görüntüleyebilirsiniz.
+
+## 👥 Proje Ekibi
+* **Tuana Naz Isik** (25181616066)
+* **Batincan Yurtoglu** (25181617026)
+* **Maksat Abdul Rahman** (25181616402)
